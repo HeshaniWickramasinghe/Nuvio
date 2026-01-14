@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Theme Colors -->
+    <color name="colorPrimary">#2196F3</color>
+    <color name="colorPrimaryDark">#1976D2</color>
+    <color name="colorAccent">#FF4081</color>
+    
+    <!-- Dark Theme Text -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_tertiary">#80FFFFFF</color>
+    
+    <!-- Dark Theme Background -->
+    <color name="background_light">#121212</color>
+    <color name="background_dark">#000000</color>
+    
+    <!-- Dark Theme Button Colors -->
+    <color name="button_text_primary">#FFFFFF</color>
+    <color name="button_text_secondary">#2196F3</color>
+    
+    <!-- Dark Theme Additional Colors -->
+    <color name="orange">#FF9800</color>
+    <color name="yellow">#FFEB3B</color>
+    <color name="red">#F44336</color>
+    <color name="blue">#2196F3</color>
+    
+    <!-- Dark Theme Card Colors -->
+    <color name="card_background">#1E1E1E</color>
+    <color name="divider_color">#333333</color>
+    
+    <!-- Dark Theme Mood Colors -->
+    <color name="mood_red">#F44336</color>
+    <color name="mood_blue">#2196F3</color>
+    <color name="mood_yellow">#FFEB3B</color>
+    <color name="mood_green_dark">#388E3C</color>
+    
+    <!-- Dark Theme Widget Colors -->
+    <color name="colorSurface">#1E1E1E</color>
+    <color name="colorSurfaceVariant">#2C2C2C</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+</resources>

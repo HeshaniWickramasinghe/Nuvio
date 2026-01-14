@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- Profile Body -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/black"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20,21 V19 C20,17.9 19.1,17 18,17 H6 C4.9,17 4,17.9 4,19 V21" />
+    
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/black"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,11 C14.2,11 16,9.2 16,7 C16,4.8 14.2,3 12,3 C9.8,3 8,4.8 8,7 C8,9.2 9.8,11 12,11 Z" />
+    
+    <!-- Colorful Head -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:pathData="M12,11 C14.2,11 16,9.2 16,7 C16,4.8 14.2,3 12,3 C9.8,3 8,4.8 8,7 C8,9.2 9.8,11 12,11 Z" />
+    
+    <!-- Colorful Body -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M20,21 V19 C20,17.9 19.1,17 18,17 H6 C4.9,17 4,17.9 4,19 V21" />
+    
+    <!-- Colorful Accent -->
+    <path
+        android:fillColor="#FB923C"
+        android:pathData="M10,8 C10.5,8 11,8.5 11,9 C11,9.5 10.5,10 10,10 C9.5,10 9,9.5 9,9 C9,8.5 9.5,8 10,8 Z" />
+    
+</vector>

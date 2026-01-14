@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- User-Friendly Navigation Colors -->
+    <color name="nav_background">#F8FAFC</color>  <!-- Soft light grey -->
+    <color name="nav_selected">#8B5CF6</color>  <!-- Vibrant purple -->
+    <color name="nav_unselected">#94A3B8</color>  <!-- Soft grey -->
+    <color name="nav_text_selected">#8B5CF6</color>  <!-- Purple text -->
+    <color name="nav_text_unselected">#64748B</color>  <!-- Darker grey text -->
+    
+    <!-- Gradient Colors -->
+    <color name="nav_gradient_start">#F8FAFC</color>  <!-- Light start -->
+    <color name="nav_gradient_end">#F1F5F9</color>  <!-- Slightly darker end -->
+    
+    <!-- Accent Colors -->
+    <color name="nav_accent_orange">#FB923C</color>  <!-- Warm orange -->
+    <color name="nav_accent_blue">#3B82F6</color>  <!-- Friendly blue -->
+    <color name="nav_accent_green">#10B981</color>  <!-- Success green -->
+    <color name="nav_accent_pink">#EC4899</color>  <!-- Playful pink -->
+</resources>

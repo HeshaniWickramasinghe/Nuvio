@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/onboardingFragment1">
+
+    <!-- Onboarding Fragments -->
+    <fragment
+        android:id="@+id/onboardingFragment1"
+        android:name="com.example.nuvio.fragments.OnboardingFragment1"
+        android:label="Welcome"
+        tools:layout="@layout/fragment_onboarding_1">
+
+        <action
+            android:id="@+id/action_onboardingFragment1_to_onboardingFragment2"
+            app:destination="@id/onboardingFragment2" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/onboardingFragment2"
+        android:name="com.example.nuvio.fragments.OnboardingFragment2"
+        android:label="Features"
+        tools:layout="@layout/fragment_onboarding_2">
+
+        <action
+            android:id="@+id/action_onboardingFragment2_to_onboardingFragment3"
+            app:destination="@id/onboardingFragment3" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/onboardingFragment3"
+        android:name="com.example.nuvio.fragments.OnboardingFragment3"
+        android:label="Ready to Start"
+        tools:layout="@layout/fragment_onboarding_3">
+
+        <action
+            android:id="@+id/action_onboardingFragment3_to_signInFragment"
+            app:destination="@id/signInFragment" />
+
+        <action
+            android:id="@+id/action_onboardingFragment3_to_signUpFragment"
+            app:destination="@id/signUpFragment" />
+
+    </fragment>
+
+    <!-- Authentication Fragments -->
+    <fragment
+        android:id="@+id/signInFragment"
+        android:name="com.example.nuvio.fragments.SignInFragment"
+        android:label="Sign In"
+        tools:layout="@layout/fragment_sign_in">
+
+        <action
+            android:id="@+id/action_signInFragment_to_signUpFragment"
+            app:destination="@id/signUpFragment" />
+
+        <action
+            android:id="@+id/action_signInFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/signInFragment"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/signUpFragment"
+        android:name="com.example.nuvio.fragments.SignUpFragment"
+        android:label="Sign Up"
+        tools:layout="@layout/fragment_sign_up">
+
+        <action
+            android:id="@+id/action_signUpFragment_to_signInFragment"
+            app:destination="@id/signInFragment" />
+
+        <action
+            android:id="@+id/action_signUpFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/signUpFragment"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+
+    <!-- Main App Fragments -->
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.nuvio.fragments.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard">
+
+        <action
+            android:id="@+id/action_dashboardFragment_to_habitTrackerFragment"
+            app:destination="@id/habitTrackerFragment" />
+
+        <action
+            android:id="@+id/action_dashboardFragment_to_moodJournalFragment"
+            app:destination="@id/moodJournalFragment"
+            app:popUpTo="@id/dashboardFragment"
+            app:popUpToInclusive="false" />
+
+        <action
+            android:id="@+id/action_dashboardFragment_to_hydrationFragment"
+            app:destination="@id/hydrationFragment"
+            app:popUpTo="@id/dashboardFragment"
+            app:popUpToInclusive="false" />
+
+        <action
+            android:id="@+id/action_dashboardFragment_to_statsFragment"
+            app:destination="@id/statsFragment" />
+
+        <action
+            android:id="@+id/action_dashboardFragment_to_calendarFragment"
+            app:destination="@id/calendarFragment" />
+
+        <action
+            android:id="@+id/action_dashboardFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+
+        <action
+            android:id="@+id/action_dashboardFragment_to_reminderFragment"
+            app:destination="@id/reminderFragment" />
+
+        <action
+            android:id="@+id/action_dashboardFragment_to_notificationPanelFragment"
+            app:destination="@id/notificationPanelFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/moodJournalFragment"
+        android:name="com.example.nuvio.fragments.MoodJournalFragment"
+        android:label="Mood Journal"
+        tools:layout="@layout/fragment_mood_journal">
+
+        <action
+            android:id="@+id/action_moodJournalFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/moodJournalFragment"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_moodJournalFragment_to_calendarFragment"
+            app:destination="@id/calendarFragment" />
+
+        <action
+            android:id="@+id/action_moodJournalFragment_to_statsFragment"
+            app:destination="@id/statsFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/habitTrackerFragment"
+        android:name="com.example.nuvio.fragments.HabitTrackerFragment"
+        android:label="Habit Tracker"
+        tools:layout="@layout/fragment_habit_tracker" />
+
+    <fragment
+        android:id="@+id/hydrationFragment"
+        android:name="com.example.nuvio.fragments.HydrationFragment"
+        android:label="Hydration"
+        tools:layout="@layout/fragment_hydration">
+
+        <action
+            android:id="@+id/action_hydrationFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/hydrationFragment"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_hydrationFragment_to_reminderFragment"
+            app:destination="@id/reminderFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/statsFragment"
+        android:name="com.example.nuvio.fragments.StatsFragment"
+        android:label="Statistics"
+        tools:layout="@layout/fragment_stats" />
+
+    <fragment
+        android:id="@+id/calendarFragment"
+        android:name="com.example.nuvio.fragments.CalendarFragment"
+        android:label="Calendar"
+        tools:layout="@layout/fragment_calendar" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.nuvio.fragments.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/reminderFragment"
+        android:name="com.example.nuvio.fragments.ReminderFragmentWorking"
+        android:label="Water Reminder"
+        tools:layout="@layout/fragment_reminder" />
+
+    <fragment
+        android:id="@+id/notificationPanelFragment"
+        android:name="com.example.nuvio.fragments.NotificationPanelFragmentFixed"
+        android:label="Notifications"
+        tools:layout="@layout/fragment_notification_panel" />
+
+</navigation>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- Mood Circle -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/black"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,2 C17.5,2 22,6.5 22,12 C22,17.5 17.5,22 12,22 C6.5,22 2,17.5 2,12 C2,6.5 6.5,2 12,2 Z" />
+    
+    <!-- Colorful Eyes -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M9,9 C9.5,9 10,9.5 10,10 C10,10.5 9.5,11 9,11 C8.5,11 8,10.5 8,10 C8,9.5 8.5,9 9,9 Z" />
+    
+    <path
+        android:fillColor="#EC4899"
+        android:pathData="M15,9 C15.5,9 16,9.5 16,10 C16,10.5 15.5,11 15,11 C14.5,11 14,10.5 14,10 C14,9.5 14.5,9 15,9 Z" />
+    
+    <!-- Colorful Smile -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FB923C"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M8,14 C8,14 9.5,16 12,16 C14.5,16 16,14 16,14" />
+    
+</vector>

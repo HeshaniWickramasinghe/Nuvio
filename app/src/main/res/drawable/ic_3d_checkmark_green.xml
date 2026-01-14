@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    
+    <!-- Shadow behind checkmark -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M40,5 C55,5 70,20 70,40 C70,55 55,70 40,70 C25,70 10,55 10,40 C10,25 25,10 40,10 C40,5 40,5 40,5 Z" />
+    
+    <!-- Main green circle -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M40,8 C52,8 65,20 65,40 C65,52 52,65 40,65 C28,65 15,52 15,40 C15,28 28,15 40,15 C40,8 40,8 40,8 Z" />
+    
+    <!-- White checkmark -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M25,40 L35,50 L55,30" />
+    
+    <!-- Highlight on circle -->
+    <path
+        android:fillColor="#81C784"
+        android:pathData="M25,20 C30,15 35,15 40,20 C40,25 35,30 25,30 C20,30 20,25 25,20 Z" />
+        
+</vector>

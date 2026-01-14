@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/dashboardFragment"
+        android:icon="@drawable/ic_nav_home_colorful"
+        android:title="Home" />
+    
+    <item
+        android:id="@+id/habitTrackerFragment"
+        android:icon="@drawable/ic_nav_habits_colorful"
+        android:title="Habits" />
+    
+    <item
+        android:id="@+id/moodJournalFragment"
+        android:icon="@drawable/ic_nav_mood_colorful"
+        android:title="Mood" />
+    
+    <item
+        android:id="@+id/statsFragment"
+        android:icon="@drawable/ic_nav_stats_colorful"
+        android:title="Stats" />
+    
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_nav_profile_colorful"
+        android:title="Profile" />
+</menu>

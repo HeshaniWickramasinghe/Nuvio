@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- Habits Circle -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/black"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M21,12 C21,16.97 16.97,21 12,21 C7.03,21 3,16.97 3,12 C3,7.03 7.03,3 12,3 C16.97,3 21,7.03 21,12 Z" />
+    
+    <!-- Colorful Checkmark -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#10B981"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9,12 L11,14 L15,10" />
+    
+    <!-- Small Colorful Dots -->
+    <path
+        android:fillColor="#FB923C"
+        android:pathData="M8,8 C8.5,8 9,8.5 9,9 C9,9.5 8.5,10 8,10 C7.5,10 7,9.5 7,9 C7,8.5 7.5,8 8,8 Z" />
+    
+    <path
+        android:fillColor="#EC4899"
+        android:pathData="M16,8 C16.5,8 17,8.5 17,9 C17,9.5 16.5,10 16,10 C15.5,10 15,9.5 15,9 C15,8.5 15.5,8 16,8 Z" />
+    
+</vector>
