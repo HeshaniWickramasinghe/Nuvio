@@ -1,0 +1,3198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuvio - Wellness App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-dark: #388E3C;
+            --accent: #FF4081;
+            --background: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --text-tertiary: #94A3B8;
+            --divider: #E2E8F0;
+            
+            --purple: #8B5CF6;
+            --orange: #FB923C;
+            --blue: #3B82F6;
+            --pink: #EC4899;
+            --green: #10B981;
+            --yellow: #F59E0B;
+            --red: #EF4444;
+            --grey: #64748B;
+            
+            --nav-bg: #FFFFFF;
+            --nav-selected: #8B5CF6;
+            --nav-unselected: #94A3B8;
+            
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Dark Mode variables */
+        body.dark-mode {
+            --background: #0F172A;
+            --card-bg: #1E293B;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-tertiary: #64748B;
+            --divider: #334155;
+            --nav-bg: #1E293B;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #EEF2F6 0%, #E2E8F0 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+        
+        body.dark-mode {
+            background: linear-gradient(135deg, #090D16 0%, #0F172A 100%);
+        }
+
+        /* Device Frame Container */
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            max-height: 900px;
+            background-color: var(--background);
+            box-shadow: var(--shadow-lg);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 8px solid #000;
+            transition: var(--transition);
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                max-height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+        }
+
+        /* Header Bar */
+        .app-header {
+            background-color: var(--card-bg);
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--divider);
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .header-title-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-date {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .header-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background-color: var(--divider);
+        }
+
+        .icon-btn .badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background-color: var(--accent);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Screen Container */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 90px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            scroll-behavior: smooth;
+        }
+
+        /* Card styles */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--divider);
+            transition: var(--transition);
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Dashboard Overview Grid */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 14px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-item:active {
+            transform: scale(0.96);
+        }
+
+        .summary-item.primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+        }
+
+        .summary-item.primary .summary-label {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .summary-item.secondary {
+            background-color: var(--card-bg);
+            border: 1px solid var(--divider);
+        }
+
+        .summary-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* SVG Mood Chart */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            margin-top: 10px;
+        }
+
+        .chart-tooltip {
+            position: absolute;
+            background: var(--text-primary);
+            color: var(--card-bg);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            pointer-events: none;
+            display: none;
+            transform: translate(-50%, -100%);
+            margin-top: -10px;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            font-weight: 500;
+        }
+
+        /* Quick Action Circular Buttons */
+        .quick-actions {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 8px 0;
+        }
+
+        .quick-action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .quick-action-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background-color: #F1F5F9;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        body.dark-mode .quick-action-icon {
+            background-color: #334155;
+        }
+
+        .quick-action-btn:hover .quick-action-icon {
+            transform: translateY(-4px);
+        }
+
+        .quick-action-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--nav-bg);
+            border-top: 1px solid var(--divider);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -4px 10px rgb(0 0 0 / 0.03);
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--nav-unselected);
+            width: 60px;
+            transition: var(--transition);
+        }
+
+        .nav-item.active {
+            color: var(--nav-selected);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            transition: var(--transition);
+        }
+
+        .nav-item.active .nav-icon {
+            transform: translateY(-2px);
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* List layouts */
+        .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Habit Item Card */
+        .habit-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-radius: 12px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--divider);
+            transition: var(--transition);
+        }
+
+        .habit-item:hover {
+            transform: translateX(4px);
+        }
+
+        .habit-info-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .habit-emoji {
+            font-size: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background-color: #F1F5F9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .habit-emoji {
+            background-color: #334155;
+        }
+
+        .habit-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .habit-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .habit-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .habit-target {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        /* Checkbox Styling */
+        .checkbox-container {
+            display: block;
+            position: relative;
+            padding-left: 30px;
+            cursor: pointer;
+            font-size: 22px;
+            user-select: none;
+        }
+
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: -12px;
+            left: 0;
+            height: 24px;
+            width: 24px;
+            background-color: #E2E8F0;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .checkmark {
+            background-color: #334155;
+        }
+
+        .checkbox-container:hover input ~ .checkmark {
+            background-color: #CBD5E1;
+        }
+
+        .checkbox-container input:checked ~ .checkmark {
+            background-color: var(--primary);
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .checkbox-container input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        .checkbox-container .checkmark:after {
+            left: 9px;
+            top: 5px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .completed-habit .habit-name {
+            text-decoration: line-through;
+            color: var(--text-tertiary);
+        }
+
+        /* Standard view control */
+        .view-section {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .view-section.active {
+            display: flex;
+        }
+
+        /* Back Action Header */
+        .sub-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        .sub-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Buttons & Forms */
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--divider);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--divider);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        /* Modal dialog background overlay */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 400px;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--divider);
+            animation: modalFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalFadeIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--divider);
+            background-color: var(--background);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 14px;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Mood Selector Grid */
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .mood-select-btn {
+            background-color: var(--background);
+            border: 1px solid var(--divider);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mood-select-btn.selected {
+            background-color: #E0F2FE;
+            border-color: var(--blue);
+            transform: scale(1.1);
+        }
+
+        body.dark-mode .mood-select-btn.selected {
+            background-color: #075985;
+            border-color: var(--blue);
+        }
+
+        /* Activity Selector Grid */
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .activity-select-btn {
+            background-color: var(--background);
+            border: 1px solid var(--divider);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .activity-select-btn.selected {
+            background-color: #ECFDF5;
+            border-color: var(--green);
+        }
+
+        body.dark-mode .activity-select-btn.selected {
+            background-color: #064E3B;
+            border-color: var(--green);
+        }
+
+        /* Hydration UI elements */
+        .hydration-progress-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            gap: 16px;
+        }
+
+        .circular-progress {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(closest-side, var(--card-bg) 79%, transparent 80% 100%),
+            conic-gradient(var(--blue) var(--percent, 0%), var(--divider) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: var(--shadow);
+            transition: var(--percent) 0.5s ease-in-out;
+        }
+
+        .circular-value {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .circular-value .qty {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .circular-value .lbl {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Calendar Styling */
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .calendar-header-cell {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 6px 0;
+        }
+
+        .calendar-day-cell {
+            aspect-ratio: 1;
+            background-color: var(--background);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 13px;
+            font-weight: 500;
+            position: relative;
+            padding: 4px;
+            border: 1px solid var(--divider);
+        }
+
+        .calendar-day-cell:active {
+            transform: scale(0.9);
+        }
+
+        .calendar-day-cell.today {
+            border: 2px solid var(--primary);
+            font-weight: 700;
+        }
+
+        .calendar-day-cell.empty {
+            background-color: transparent;
+            border: none;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .calendar-day-indicator {
+            width: 16px;
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 4px;
+        }
+
+        /* Profile details */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--accent) 100%);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .profile-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .profile-email {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .switch-row:last-child {
+            border-bottom: none;
+        }
+
+        .switch-label {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .switch-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .switch-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Switch Toggle Input */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #E2E8F0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        body.dark-mode .slider {
+            background-color: #334155;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        /* Settings card entries list */
+        .settings-list-btn {
+            width: 100%;
+            padding: 14px 0;
+            text-align: left;
+            background: none;
+            border: none;
+            border-bottom: 1px solid var(--divider);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .settings-list-btn:last-child {
+            border-bottom: none;
+        }
+
+        /* Notifications style */
+        .notification-item {
+            padding: 14px 16px;
+            border-radius: 12px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--divider);
+            display: flex;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .notification-icon {
+            font-size: 20px;
+            padding: 6px;
+            border-radius: 8px;
+            background-color: #F1F5F9;
+            height: fit-content;
+        }
+
+        body.dark-mode .notification-icon {
+            background-color: #334155;
+        }
+
+        .notification-body {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .notification-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .notification-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .notification-time {
+            font-size: 10px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+
+        /* ONBOARDING & AUTH SPECIFIC STYLES */
+        .onboarding-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            padding: 24px;
+        }
+
+        .onboarding-skip-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .onboarding-skip-btn {
+            font-size: 16px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 500;
+            background: transparent;
+            border: none;
+        }
+
+        .onboarding-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .onboarding-illustration {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background-color: #ECFDF5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .onboarding-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .onboarding-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 90%;
+        }
+
+        .onboarding-bullets {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 24px 0;
+        }
+
+        .onboarding-bullet {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--divider);
+            transition: var(--transition);
+        }
+
+        .onboarding-bullet.active {
+            width: 24px;
+            border-radius: 4px;
+            background-color: var(--primary);
+        }
+
+        .feature-bullets-list {
+            margin-top: 24px;
+            text-align: left;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-bullet-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .feature-bullet-check {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 10px;
+        }
+
+        .auth-logo {
+            font-size: 60px;
+            margin-bottom: 12px;
+        }
+
+        .auth-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .auth-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .social-auth-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .social-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--divider);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background-color: var(--background);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- App Header (Visible in Main App only) -->
+        <header class="app-header" id="app-header" style="display: none;">
+            <div class="header-title-container">
+                <div class="header-date" id="current-month-year">June 2026</div>
+                <div class="header-subtitle">Nuvio Wellness Companion</div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="navigateTo('notifications')" aria-label="Notifications">
+                    <span>🔔</span>
+                    <div class="badge" id="notif-badge"></div>
+                </button>
+                <button class="icon-btn" onclick="navigateTo('profile')" aria-label="Profile">
+                    <span>👤</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-content" id="app-content">
+
+            <!-- ================= INITIAL PAGES ================= -->
+
+            <!-- ONBOARDING 1 SCREEN -->
+            <section id="view-onboarding1" class="view-section active">
+                <div class="onboarding-screen">
+                    <div class="onboarding-skip-container">
+                        <button class="onboarding-skip-btn" onclick="completeOnboarding()">Skip</button>
+                    </div>
+                    <div class="onboarding-center">
+                        <div class="onboarding-illustration" style="background-color: #E8F5E9;">😊</div>
+                        <h1 class="onboarding-title">Welcome to Nuvio</h1>
+                        <p class="onboarding-desc">Track your mood, understand your patterns, and improve your well-being with our intuitive wellness tracking companion.</p>
+                    </div>
+                    <div>
+                        <div class="onboarding-bullets">
+                            <div class="onboarding-bullet active"></div>
+                            <div class="onboarding-bullet"></div>
+                            <div class="onboarding-bullet"></div>
+                        </div>
+                        <button class="btn" onclick="navigateOnboarding(2)">Get Started</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ONBOARDING 2 SCREEN -->
+            <section id="view-onboarding2" class="view-section">
+                <div class="onboarding-screen">
+                    <div class="onboarding-skip-container">
+                        <button class="onboarding-skip-btn" onclick="completeOnboarding()">Skip</button>
+                    </div>
+                    <div class="onboarding-center">
+                        <div class="onboarding-illustration" style="background-color: #E0F2FE;">📅</div>
+                        <h1 class="onboarding-title">Track Everything</h1>
+                        <p class="onboarding-desc">Log your daily moods, track activities, monitor patterns over time, and gain insights into your emotional well-being.</p>
+                        <div class="feature-bullets-list">
+                            <div class="feature-bullet-item">
+                                <span class="feature-bullet-check">✓</span> Daily mood tracking
+                            </div>
+                            <div class="feature-bullet-item">
+                                <span class="feature-bullet-check">✓</span> Activity and emotion logging
+                            </div>
+                            <div class="feature-bullet-item">
+                                <span class="feature-bullet-check">✓</span> Calendar view and insights
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="onboarding-bullets">
+                            <div class="onboarding-bullet"></div>
+                            <div class="onboarding-bullet active"></div>
+                            <div class="onboarding-bullet"></div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-outline" style="flex:1" onclick="navigateOnboarding(1)">Back</button>
+                            <button class="btn" style="flex:1" onclick="navigateOnboarding(3)">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ONBOARDING 3 SCREEN -->
+            <section id="view-onboarding3" class="view-section">
+                <div class="onboarding-screen">
+                    <div class="onboarding-skip-container">
+                        <button class="onboarding-skip-btn" onclick="completeOnboarding()">Skip</button>
+                    </div>
+                    <div class="onboarding-center">
+                        <div class="onboarding-illustration" style="background-color: #FDF2F8;">💧</div>
+                        <h1 class="onboarding-title">Hydration Alerts</h1>
+                        <p class="onboarding-desc">Set personalized hydration reminders to help you drink enough water and stay energized throughout your productive day.</p>
+                    </div>
+                    <div>
+                        <div class="onboarding-bullets">
+                            <div class="onboarding-bullet"></div>
+                            <div class="onboarding-bullet"></div>
+                            <div class="onboarding-bullet active"></div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-outline" style="flex:1" onclick="navigateOnboarding(2)">Back</button>
+                            <button class="btn" style="flex:1" onclick="completeOnboarding()">Get Started</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SIGN IN SCREEN -->
+            <section id="view-signin" class="view-section">
+                <div class="auth-header">
+                    <div class="auth-logo">🌟</div>
+                    <h1 class="auth-title">Welcome Back!</h1>
+                    <p class="auth-subtitle">Sign in to check your wellness goals</p>
+                </div>
+                
+                <div class="card">
+                    <div class="form-group">
+                        <label for="signin-email">Email</label>
+                        <input type="email" class="form-control" id="signin-email" placeholder="Enter your email address">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label for="signin-password">Password</label>
+                        <input type="password" class="form-control" id="signin-password" placeholder="Enter password (min 6 chars)">
+                    </div>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center; width:100%; font-size:13px; margin-bottom: 20px;">
+                        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                            <input type="checkbox" id="signin-remember"> Remember me
+                        </label>
+                        <a href="#" style="color:var(--primary); font-weight:600; text-decoration:none;" onclick="handleForgotPasswordLink()">Forgot Password?</a>
+                    </div>
+                    
+                    <button class="btn" id="signin-submit-btn" onclick="processSignIn()">Sign In</button>
+                    
+                    <div class="social-auth-container">
+                        <span style="font-size: 13px; color: var(--text-secondary);">Or login with</span>
+                        <div class="social-buttons">
+                            <button class="social-btn" onclick="handleSocialAuth('Google')">🌐</button>
+                            <button class="social-btn" onclick="handleSocialAuth('Facebook')">👤</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align:center; font-size:14px; margin-top:10px;">
+                    Don't have an account? <a href="#" style="color:var(--primary); font-weight:700; text-decoration:none;" onclick="navigateToAuth('signup')">Sign Up</a>
+                </div>
+            </section>
+
+            <!-- SIGN UP SCREEN -->
+            <section id="view-signup" class="view-section">
+                <div class="auth-header">
+                    <div class="auth-logo">🌟</div>
+                    <h1 class="auth-title">Join Nuvio!</h1>
+                    <p class="auth-subtitle">Create your account to start your wellness journey</p>
+                </div>
+                
+                <div class="card">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" class="form-control" id="signup-name" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" class="form-control" id="signup-email" placeholder="Enter your email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" class="form-control" id="signup-password" placeholder="Min 6 characters">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <input type="password" class="form-control" id="signup-confirm" placeholder="Repeat password">
+                    </div>
+                    
+                    <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-size:13px; margin-bottom:20px; line-height: 1.4;">
+                        <input type="checkbox" id="signup-terms" style="margin-top:2px;">
+                        <span>I agree to the Terms of Service and Privacy Policy</span>
+                    </label>
+                    
+                    <button class="btn" onclick="processSignUp()">Create Account</button>
+                    
+                    <div class="social-auth-container">
+                        <span style="font-size: 13px; color: var(--text-secondary);">Or create account with</span>
+                        <div class="social-buttons">
+                            <button class="social-btn" onclick="handleSocialAuth('Google')">🌐</button>
+                            <button class="social-btn" onclick="handleSocialAuth('Facebook')">👤</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align:center; font-size:14px; margin-top:10px;">
+                    Already have an account? <a href="#" style="color:var(--primary); font-weight:700; text-decoration:none;" onclick="navigateToAuth('signin')">Sign In</a>
+                </div>
+            </section>
+
+
+            <!-- ================= MAIN APP PAGES ================= -->
+
+            <!-- 1. DASHBOARD VIEW -->
+            <section id="view-dashboard" class="view-section">
+                
+                <!-- Summary cards -->
+                <div class="summary-grid">
+                    <div class="summary-item primary" onclick="navigateTo('habits')">
+                        <span class="summary-label">This Week</span>
+                        <span class="summary-value" id="dash-weekly-stat">--</span>
+                    </div>
+                    <div class="summary-item secondary" onclick="navigateTo('profile')">
+                        <span class="summary-label">Reminder</span>
+                        <span class="summary-value" id="dash-reminder-time">20:00</span>
+                    </div>
+                    <div class="summary-item secondary" id="dash-streak-card">
+                        <span class="summary-label">Streak</span>
+                        <span class="summary-value" id="dash-streak-count">7 Days</span>
+                    </div>
+                </div>
+
+                <!-- Mood trend line chart -->
+                <div class="card">
+                    <div class="card-title">Mood Trend (7 Days)</div>
+                    <div class="chart-container" id="mood-chart-wrapper">
+                        <div class="chart-tooltip" id="chart-tooltip"></div>
+                        <svg id="mood-trend-chart" width="100%" height="100%" viewBox="0 0 350 180" preserveAspectRatio="none"></svg>
+                    </div>
+                </div>
+
+                <!-- Quick actions -->
+                <div class="card">
+                    <div class="card-title">Quick Actions</div>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" onclick="navigateTo('mood')">
+                            <span class="quick-action-icon">😊</span>
+                            <span class="quick-action-label">Mood</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="navigateTo('hydration')">
+                            <span class="quick-action-icon">💧</span>
+                            <span class="quick-action-label">Water</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="openAddHabitModal()">
+                            <span class="quick-action-icon">➕</span>
+                            <span class="quick-action-label">Habits</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Today's habits -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>Today's Habits</span>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="icon-btn" onclick="navigateTo('stats')" style="width:32px; height:32px;">📊</button>
+                            <button class="icon-btn" onclick="navigateTo('calendar')" style="width:32px; height:32px;">📅</button>
+                        </div>
+                    </div>
+                    <div class="list-container" id="dash-habits-list">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- 2. HABITS TRACKER VIEW -->
+            <section id="view-habits" class="view-section">
+                <div class="sub-header">
+                    <button class="icon-btn" onclick="navigateTo('dashboard')">⬅️</button>
+                    <h2>Habit Tracker</h2>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn" style="flex: 1;" onclick="openAddHabitModal()">➕ Add Habit</button>
+                    <button class="btn btn-outline" onclick="openEditHabitsListModal()">✏️ Edit</button>
+                    <button class="btn btn-outline" style="background-color: #FEE2E2; color: #EF4444; border-color: #FCA5A5;" onclick="openDeleteHabitModal()">🗑️ Delete</button>
+                </div>
+
+                <div class="list-container" id="habits-list-full">
+                    <!-- Dynamic habit items list -->
+                </div>
+            </section>
+
+            <!-- 3. MOOD JOURNAL VIEW -->
+            <section id="view-mood" class="view-section">
+                <div class="sub-header">
+                    <button class="icon-btn" onclick="navigateTo('dashboard')">⬅️</button>
+                    <h2>Mood Journal</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">How do you feel today?</div>
+                    <div class="mood-grid" id="mood-journal-selector">
+                        <button class="mood-select-btn" data-mood="Angry" data-emoji="😠">😠</button>
+                        <button class="mood-select-btn" data-mood="Sad" data-emoji="😢">😢</button>
+                        <button class="mood-select-btn" data-mood="Neutral" data-emoji="😐">😐</button>
+                        <button class="mood-select-btn selected" data-mood="Happy" data-emoji="😊">😊</button>
+                        <button class="mood-select-btn" data-mood="Excited" data-emoji="🤩">🤩</button>
+                    </div>
+
+                    <div class="card-title" style="margin-top: 16px;">Activities</div>
+                    <div class="activity-grid" id="mood-journal-activities">
+                        <button class="activity-select-btn" data-activity="Exercise"><span>🏃</span>Exercise</button>
+                        <button class="activity-select-btn" data-activity="Work"><span>💼</span>Work</button>
+                        <button class="activity-select-btn" data-activity="Social"><span>👥</span>Social</button>
+                        <button class="activity-select-btn" data-activity="Rest"><span>😴</span>Rest</button>
+                        <button class="activity-select-btn" data-activity="Hobby"><span>🎨</span>Hobby</button>
+                        <button class="activity-select-btn" data-activity="Meal"><span>🍽️</span>Meal</button>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 16px;">
+                        <label for="mood-note">Notes</label>
+                        <textarea class="form-control" id="mood-note" rows="3" placeholder="Add optional wellness notes..."></textarea>
+                    </div>
+
+                    <button class="btn" style="width: 100%; margin-top: 10px;" onclick="saveMoodJournalEntry()">Save Mood Entry</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Mood History</div>
+                    <div class="list-container" id="mood-history-list">
+                        <!-- Dynamic history logs list -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. HYDRATION TRACKER VIEW -->
+            <section id="view-hydration" class="view-section">
+                <div class="sub-header">
+                    <button class="icon-btn" onclick="navigateTo('dashboard')">⬅️</button>
+                    <h2>Hydration Reminder</h2>
+                </div>
+
+                <div class="card">
+                    <div class="hydration-progress-container">
+                        <div class="circular-progress" id="water-circular-progress">
+                            <div class="circular-value">
+                                <span class="qty" id="water-progress-text">--/--</span>
+                                <span class="lbl" id="water-ml-text">0ml</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group" style="margin-top: 10px;">
+                        <button class="btn" style="flex: 1;" onclick="addWater(250)">🥛 +250ml Glass</button>
+                        <button class="btn" style="flex: 1;" onclick="addWater(500)">🍾 +500ml Bottle</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="switch-row">
+                        <div class="switch-label">
+                            <span class="switch-title">Hydration Reminders</span>
+                            <span class="switch-desc" id="reminder-interval-desc">Notify every 2 hours</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-hydration-reminders" checked onchange="toggleHydrationReminders(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <button class="settings-list-btn" onclick="openHydrationSettings()">
+                        <span>Hydration Goal Settings</span>
+                        <span>⚙️</span>
+                    </button>
+                    <button class="settings-list-btn" onclick="sendTestReminder()">
+                        <span>Send Test Notification Reminder</span>
+                        <span>🧪</span>
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Today's Intake History</div>
+                    <div class="list-container" id="hydration-history-list">
+                        <!-- Hydration history entries list -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. STATS VIEW -->
+            <section id="view-stats" class="view-section">
+                <div class="sub-header">
+                    <button class="icon-btn" onclick="navigateTo('dashboard')">⬅️</button>
+                    <h2>Wellness Stats</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Mood Statistics</div>
+                    <div class="switch-row">
+                        <div class="switch-label">
+                            <span class="switch-title" id="stats-mood-title">--</span>
+                            <span class="switch-desc" id="stats-mood-desc">--</span>
+                        </div>
+                    </div>
+                    <div style="font-size: 13px; line-height: 1.6; color: var(--text-primary); margin-top: 10px;" id="stats-mood-distribution">
+                        <!-- Mood text distribution list -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Habit Performance</div>
+                    <div class="switch-row">
+                        <div class="switch-label">
+                            <span class="switch-title" id="stats-habit-title">--</span>
+                            <span class="switch-desc">Based on today's goals</span>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 10px;">
+                        <label id="stats-weekly-progress-lbl">Weekly Progress: --</label>
+                        <div style="width: 100%; height: 10px; background-color: var(--divider); border-radius: 5px; overflow: hidden; margin-top: 6px;">
+                            <div id="stats-weekly-progress-bar" style="width: 0%; height: 100%; background-color: var(--primary); transition: var(--transition);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn" style="flex: 1;" onclick="exportStatsData()">Export Wellness Data</button>
+                    <button class="btn btn-outline" style="flex: 1;" onclick="shareStatsData()">Share Report</button>
+                </div>
+            </section>
+
+            <!-- 6. CALENDAR VIEW -->
+            <section id="view-calendar" class="view-section">
+                <div class="sub-header">
+                    <button class="icon-btn" onclick="navigateTo('dashboard')">⬅️</button>
+                    <h2>Calendar View</h2>
+                </div>
+
+                <div class="card">
+                    <div class="calendar-nav">
+                        <button class="icon-btn" onclick="adjustCalendarMonth(-1)">◀️</button>
+                        <h3 id="calendar-month-year-title" style="font-family:'Outfit', sans-serif;">June 2026</h3>
+                        <button class="icon-btn" onclick="adjustCalendarMonth(1)">▶️</button>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                        <button class="btn btn-outline" style="flex: 1; padding: 8px;" onclick="resetCalendarToToday()">Today</button>
+                        <button class="btn btn-outline" style="flex: 1; padding: 8px;" id="calendar-view-mode-btn" onclick="toggleCalendarViewMode()">Switch View: Mood</button>
+                    </div>
+
+                    <div class="calendar-grid" id="calendar-day-grid">
+                        <!-- Generated day cells -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. PROFILE VIEW -->
+            <section id="view-profile" class="view-section">
+                <div class="sub-header">
+                    <button class="icon-btn" onclick="navigateTo('dashboard')">⬅️</button>
+                    <h2>My Profile</h2>
+                </div>
+
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profile-avatar-letters">JD</div>
+                        <div class="profile-info">
+                            <span class="profile-name" id="profile-display-name">John Doe</span>
+                            <span class="profile-email" id="profile-display-email">john.doe@example.com</span>
+                        </div>
+                    </div>
+                    <button class="btn" style="width: 100%;" onclick="openEditProfileModal()">Edit Profile Settings</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Settings Options</div>
+                    <div class="switch-row">
+                        <div class="switch-label">
+                            <span class="switch-title">Notification Alerts</span>
+                            <span class="switch-desc">Receive app reminder popups</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="profile-notif-toggle" checked onchange="toggleProfileNotifications(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="switch-row">
+                        <div class="switch-label">
+                            <span class="switch-title">Dark theme mode</span>
+                            <span class="switch-desc">Switch screen backgrounds</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="profile-darkmode-toggle" onchange="toggleDarkMode(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <button class="settings-list-btn" onclick="showAboutDialog()">
+                        <span>About Wellness Companion</span>
+                        <span>ℹ️</span>
+                    </button>
+                    <button class="settings-list-btn" onclick="showHelpDialog()">
+                        <span>Help & Support center</span>
+                        <span>❓</span>
+                    </button>
+                    <button class="settings-list-btn" style="color: var(--red);" onclick="showLogoutConfirmation()">
+                        <span>Log out of session</span>
+                        <span>🚪</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 8. NOTIFICATIONS PANEL VIEW -->
+            <section id="view-notifications" class="view-section">
+                <div class="sub-header">
+                    <button class="icon-btn" onclick="navigateTo('dashboard')">⬅️</button>
+                    <h2>Notifications Center</h2>
+                </div>
+
+                <div class="list-container" id="notifications-panel-list">
+                    <!-- Dynamic notifications log list -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav" id="bottom-nav" style="display: none;">
+            <button class="nav-item active" onclick="navigateTo('dashboard')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Dashboard</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('habits')">
+                <span class="nav-icon">✅</span>
+                <span class="nav-label">Habits</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('mood')">
+                <span class="nav-icon">😊</span>
+                <span class="nav-label">Mood</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('hydration')">
+                <span class="nav-icon">💧</span>
+                <span class="nav-label">Hydration</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('calendar')">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Calendar</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Add/Edit Habit Modal -->
+    <div class="modal-overlay" id="habit-modal">
+        <div class="modal-card">
+            <div class="modal-title" id="habit-modal-title">Add New Habit</div>
+            <input type="hidden" id="edit-habit-id">
+            <div class="form-group">
+                <label for="habit-name-input">Habit Name</label>
+                <input type="text" class="form-control" id="habit-name-input" placeholder="e.g. Read Books">
+            </div>
+            <div class="form-group">
+                <label for="habit-desc-input">Description</label>
+                <input type="text" class="form-control" id="habit-desc-input" placeholder="e.g. Expand knowledge daily">
+            </div>
+            <div class="form-group">
+                <label for="habit-emoji-input">Emoji icon</label>
+                <input type="text" class="form-control" id="habit-emoji-input" placeholder="e.g. 📚">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                    <label for="habit-target-input">Target Count</label>
+                    <input type="number" class="form-control" id="habit-target-input" value="1">
+                </div>
+                <div class="form-group">
+                    <label for="habit-unit-input">Unit</label>
+                    <input type="text" class="form-control" id="habit-unit-input" placeholder="e.g. pages">
+                </div>
+            </div>
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('habit-modal')">Cancel</button>
+                <button class="btn" style="flex: 1;" onclick="saveHabit()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Habit Modal Selection -->
+    <div class="modal-overlay" id="delete-habit-modal">
+        <div class="modal-card">
+            <div class="modal-title">Delete a Habit</div>
+            <div class="form-group">
+                <label for="delete-habit-select">Choose Habit to remove</label>
+                <select class="form-control" id="delete-habit-select"></select>
+            </div>
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('delete-habit-modal')">Cancel</button>
+                <button class="btn btn-accent" style="flex: 1;" onclick="confirmDeleteHabit()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Habit Select Modal -->
+    <div class="modal-overlay" id="edit-select-modal">
+        <div class="modal-card">
+            <div class="modal-title">Select Habit to Edit</div>
+            <div class="form-group">
+                <label for="edit-habit-select">Choose Habit</label>
+                <select class="form-control" id="edit-habit-select"></select>
+            </div>
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('edit-select-modal')">Cancel</button>
+                <button class="btn" style="flex: 1;" onclick="proceedToEditHabit()">Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hydration Settings Modal -->
+    <div class="modal-overlay" id="hydration-settings-modal">
+        <div class="modal-card">
+            <div class="modal-title">Hydration Settings</div>
+            <div class="form-group">
+                <label for="hydro-goal-input">Daily Goal (glasses)</label>
+                <input type="number" class="form-control" id="hydro-goal-input" value="8">
+            </div>
+            <div class="form-group">
+                <label for="hydro-size-input">Glass Size (ml)</label>
+                <input type="number" class="form-control" id="hydro-size-input" value="250">
+            </div>
+            <div class="form-group">
+                <label for="hydro-interval-input">Reminder Interval (hours)</label>
+                <input type="number" class="form-control" id="hydro-interval-input" value="2">
+            </div>
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('hydration-settings-modal')">Cancel</button>
+                <button class="btn" style="flex: 1;" onclick="saveHydrationSettings()">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="profile-edit-modal">
+        <div class="modal-card">
+            <div class="modal-title">Edit Profile Settings</div>
+            <div class="form-group">
+                <label for="profile-name-input">Display Name</label>
+                <input type="text" class="form-control" id="profile-name-input" value="John Doe">
+            </div>
+            <div class="form-group">
+                <label for="profile-email-input">Email Address</label>
+                <input type="email" class="form-control" id="profile-email-input" value="john.doe@example.com">
+            </div>
+            <div class="form-group">
+                <label for="profile-age-input">Age</label>
+                <input type="number" class="form-control" id="profile-age-input" value="25">
+            </div>
+            <div class="form-group">
+                <label for="profile-bio-input">Short Bio</label>
+                <input type="text" class="form-control" id="profile-bio-input" value="Wellness enthusiast and mood tracker">
+            </div>
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('profile-edit-modal')">Cancel</button>
+                <button class="btn" style="flex: 1;" onclick="saveProfileData()">Save Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day Details Calendar Modal -->
+    <div class="modal-overlay" id="day-details-modal">
+        <div class="modal-card">
+            <div class="modal-title" id="day-details-date-lbl">June 16, 2026</div>
+            <div style="font-size: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--divider); padding-bottom: 12px;">
+                <div style="font-weight: 600; margin-bottom: 4px;" id="day-details-mood-title">Mood: --</div>
+                <div style="color: var(--text-secondary); font-style: italic;" id="day-details-mood-note">Note: --</div>
+            </div>
+            <div style="font-weight: 600; font-size: 14px; margin-bottom: 10px;">Habits Breakdown:</div>
+            <div class="list-container" id="day-details-habits-list" style="max-height: 200px; overflow-y: auto; gap: 8px;">
+                <!-- Detailed checklist breakdown for that day -->
+            </div>
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="btn" style="width: 100%;" onclick="closeModal('day-details-modal')">Close Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Habit details card view dialog -->
+    <div class="modal-overlay" id="habit-details-modal">
+        <div class="modal-card">
+            <div class="modal-title" id="habit-details-title">💧 Drink Water</div>
+            <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;" id="habit-details-body">
+                Description: Stay hydrated throughout the day<br>
+                Target: 8 glasses<br>
+                Progress: Completed 0/8 glasses today
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('habit-details-modal')">Cancel</button>
+                <button class="btn" style="flex: 1;" id="habit-details-toggle-btn">Toggle Completion</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mood edit chart modal -->
+    <div class="modal-overlay" id="mood-chart-edit-modal">
+        <div class="modal-card">
+            <div class="modal-title">Edit Mood Level</div>
+            <input type="hidden" id="edit-mood-index">
+            <div class="form-group">
+                <label id="mood-chart-date-lbl">Date: --</label>
+            </div>
+            <div class="form-group">
+                <label for="mood-chart-energy-input">Mood Rating (1 to 10)</label>
+                <input type="range" class="form-control" id="mood-chart-energy-input" min="1" max="10" step="1" oninput="document.getElementById('energy-lbl-val').innerText = this.value">
+                <div style="text-align: center; font-weight: 700; margin-top: 6px;" id="energy-lbl-val">5</div>
+            </div>
+            <div class="form-group">
+                <label for="mood-chart-note-input">Note</label>
+                <input type="text" class="form-control" id="mood-chart-note-input">
+            </div>
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('mood-chart-edit-modal')">Cancel</button>
+                <button class="btn" style="flex: 1;" onclick="saveChartMoodLevel()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert notifications toast system -->
+    <div id="toast-notif" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background-color: var(--text-primary); color: var(--card-bg); padding: 12px 20px; border-radius: 10px; box-shadow: var(--shadow-lg); font-size: 13px; font-weight: 500; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 2000; pointer-events: none; text-align: center; max-width: 90%;">
+        Hello toast alert!
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // --- 1. LOCAL DATA PERSISTENCE & INITIALIZATION ---
+        
+        // Default Habits
+        const defaultHabits = [
+            { id: "1", name: "Drink Water", description: "Stay hydrated throughout the day", emoji: "💧", targetCount: 8, unit: "glasses", color: "#2196F3", isActive: true },
+            { id: "2", name: "Meditation", description: "Daily mindfulness practice", emoji: "🧘", targetCount: 1, unit: "session", color: "#9C27B0", isActive: true },
+            { id: "3", name: "Exercise", description: "Physical activity for health", emoji: "🏃", targetCount: 30, unit: "minutes", color: "#FF9800", isActive: true },
+            { id: "4", name: "Read Books", description: "Expand knowledge daily", emoji: "📚", targetCount: 20, unit: "minutes", color: "#4CAF50", isActive: true },
+            { id: "5", name: "Adequate Sleep", description: "Get enough rest", emoji: "😴", targetCount: 8, unit: "hours", color: "#607D8B", isActive: true }
+        ];
+
+        // Helper to format Date objects as 'YYYY-MM-DD'
+        function formatDateString(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        const todayStr = formatDateString(new Date());
+
+        // Default Habit completions (some checked for today, some for previous days)
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayStr = formatDateString(yesterday);
+
+        const twoDaysAgo = new Date();
+        twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
+        const twoDaysAgoStr = formatDateString(twoDaysAgo);
+
+        const defaultCompletions = [
+            { id: "1_" + todayStr, habitId: "1", date: todayStr, completedCount: 8, isCompleted: true },
+            { id: "2_" + todayStr, habitId: "2", date: todayStr, completedCount: 0, isCompleted: false },
+            { id: "3_" + todayStr, habitId: "3", date: todayStr, completedCount: 30, isCompleted: true },
+            { id: "4_" + todayStr, habitId: "4", date: todayStr, completedCount: 20, isCompleted: true },
+            { id: "1_" + yesterdayStr, habitId: "1", date: yesterdayStr, completedCount: 8, isCompleted: true },
+            { id: "2_" + yesterdayStr, habitId: "2", date: yesterdayStr, completedCount: 1, isCompleted: true },
+            { id: "4_" + yesterdayStr, habitId: "4", date: yesterdayStr, completedCount: 20, isCompleted: true },
+            { id: "1_" + twoDaysAgoStr, habitId: "1", date: twoDaysAgoStr, completedCount: 8, isCompleted: true },
+            { id: "3_" + twoDaysAgoStr, habitId: "3", date: twoDaysAgoStr, completedCount: 30, isCompleted: true }
+        ];
+
+        // Default Mood entries (last 7 days)
+        const defaultMoods = [];
+        const moodEmojis = ["😊", "🤩", "😐", "😍", "😊", "🤩", "😍"];
+        const moodStates = ["Happy", "Excited", "Neutral", "Happy", "Happy", "Excited", "Happy"];
+        const moodNotes = [
+            "Good workout session",
+            "Had a great day with friends",
+            "Just an average day at work",
+            "Amazing relaxing evening",
+            "Felt productive today",
+            "Exciting weekend plans completed",
+            "Enjoyed standard morning reading"
+        ];
+        const moodEnergyValues = [7, 8, 6, 9, 7, 8, 9];
+
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date();
+            d.setDate(d.getDate() - i);
+            const dStr = formatDateString(d);
+            defaultMoods.push({
+                id: "mood_" + dStr,
+                emoji: moodEmojis[6 - i],
+                mood: moodStates[6 - i],
+                note: moodNotes[6 - i],
+                date: dStr,
+                energy: moodEnergyValues[6 - i],
+                activities: ["Exercise", "Social", "Rest"],
+                stress: 3
+            });
+        }
+
+        // Default Hydration entries
+        const defaultHydration = [
+            { id: "h1", amount: 250, date: todayStr, time: "09:15" },
+            { id: "h2", amount: 500, date: todayStr, time: "11:30" },
+            { id: "h3", amount: 250, date: todayStr, time: "14:00" },
+            { id: "h4", amount: 250, date: yesterdayStr, time: "10:00" },
+            { id: "h5", amount: 500, date: yesterdayStr, time: "15:45" }
+        ];
+
+        // Default Notifications
+        const defaultNotifications = [
+            { id: "n1", title: "Goal Achieved!", desc: "You completed all habits yesterday! Keep it up.", time: "1 day ago", type: "achievement" },
+            { id: "n2", title: "Hydration Reminder", desc: "It's time to drink some water and stay fresh.", time: "3 hours ago", type: "water" },
+            { id: "n3", title: "Daily Summary", desc: "Your weekly wellness average is 85% positive.", time: "Yesterday", type: "stats" }
+        ];
+
+        // Default Profile settings
+        const defaultProfile = {
+            name: "John Doe",
+            email: "john.doe@example.com",
+            age: 25,
+            bio: "Wellness enthusiast and mood tracker",
+            notificationsEnabled: true,
+            darkMode: false
+        };
+
+        // Load data from LocalStorage or seed defaults
+        let habits = JSON.parse(localStorage.getItem("nuvio_habits")) || defaultHabits;
+        let completions = JSON.parse(localStorage.getItem("nuvio_completions")) || defaultCompletions;
+        let moodEntries = JSON.parse(localStorage.getItem("nuvio_moods")) || defaultMoods;
+        let hydrationEntries = JSON.parse(localStorage.getItem("nuvio_hydration")) || defaultHydration;
+        let notifications = JSON.parse(localStorage.getItem("nuvio_notifications")) || defaultNotifications;
+        let profile = JSON.parse(localStorage.getItem("nuvio_profile")) || defaultProfile;
+
+        // Hydration settings
+        let hydrationGoal = parseInt(localStorage.getItem("nuvio_hydro_goal")) || 8;
+        let hydrationGlassSize = parseInt(localStorage.getItem("nuvio_hydro_glass")) || 250;
+        let hydrationInterval = parseInt(localStorage.getItem("nuvio_hydro_interval")) || 2;
+        let hydrationRemindersEnabled = localStorage.getItem("nuvio_hydro_reminders") !== "false";
+
+        // Save states helper
+        function saveState(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        // --- 2. NAVIGATION & UI ROUTER ---
+        
+        function navigateTo(targetView) {
+            // Hide all view sections
+            document.querySelectorAll('.view-section').forEach(view => view.classList.remove('active'));
+            
+            // Show target view section
+            const targetSection = document.getElementById(`view-${targetView}`);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Update bottom navigation selected status
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('onclick') && item.getAttribute('onclick').includes(targetView)) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Adjust Header visibility
+            const appHeader = document.getElementById('app-header');
+            const bottomNav = document.getElementById('bottom-nav');
+            
+            // Main views where header and nav are visible
+            const isMainApp = ['dashboard', 'habits', 'mood', 'hydration', 'calendar'].includes(targetView);
+            
+            appHeader.style.display = isMainApp ? 'flex' : 'none';
+            bottomNav.style.display = isMainApp ? 'flex' : 'none';
+            
+            // Scroll content area back to top
+            document.getElementById('app-content').scrollTop = 0;
+
+            // Trigger updates specific to the view
+            if (targetView === 'dashboard') {
+                updateDashboard();
+            } else if (targetView === 'habits') {
+                renderHabitsView();
+            } else if (targetView === 'mood') {
+                renderMoodView();
+            } else if (targetView === 'hydration') {
+                renderHydrationView();
+            } else if (targetView === 'stats') {
+                renderStatsView();
+            } else if (targetView === 'calendar') {
+                renderCalendarView();
+            } else if (targetView === 'profile') {
+                renderProfileView();
+            } else if (targetView === 'notifications') {
+                renderNotificationsView();
+            }
+        }
+
+        // Auth/Onboarding specific navigation helper
+        function navigateToAuth(viewName) {
+            document.querySelectorAll('.view-section').forEach(view => view.classList.remove('active'));
+            document.getElementById(`view-${viewName}`).classList.add('active');
+            document.getElementById('app-header').style.display = 'none';
+            document.getElementById('bottom-nav').style.display = 'none';
+        }
+
+        function navigateOnboarding(step) {
+            navigateToAuth(`onboarding${step}`);
+        }
+
+        function completeOnboarding() {
+            localStorage.setItem("nuvio_onboarding_completed", "true");
+            navigateToAuth('signin');
+        }
+
+        // Set live header date
+        function initHeaderDate() {
+            const date = new Date();
+            const options = { month: 'long', year: 'numeric' };
+            document.getElementById('current-month-year').innerText = date.toLocaleDateString('en-US', options);
+        }
+
+        // Show toast notifications system
+        function showToast(message) {
+            const toast = document.getElementById('toast-notif');
+            toast.innerText = message;
+            toast.style.transform = "translateX(-50%) translateY(0)";
+            setTimeout(() => {
+                toast.style.transform = "translateX(-50%) translateY(-100px)";
+            }, 3000);
+        }
+
+        // --- 3. AUTHENTICATION SERVICES ---
+
+        function processSignIn() {
+            const email = document.getElementById('signin-email').value.trim();
+            const password = document.getElementById('signin-password').value.trim();
+            const btn = document.getElementById('signin-submit-btn');
+
+            if (!email || !password) {
+                showToast("Please fill in all credentials");
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast("Password must be at least 6 characters");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Signing In...";
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerText = "Sign In";
+
+                // Check stored accounts or accept default mock
+                const storedEmail = localStorage.getItem("nuvio_reg_email") || "john.doe@example.com";
+                const storedPass = localStorage.getItem("nuvio_reg_password") || "password123";
+
+                if (email === storedEmail && password === storedPass) {
+                    localStorage.setItem("nuvio_user_signed_in", "true");
+                    showToast("Sign in successful!");
+                    navigateTo('dashboard');
+                } else {
+                    showToast("Invalid credentials. Try: john.doe@example.com / password123");
+                }
+            }, 1200);
+        }
+
+        function processSignUp() {
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value.trim();
+            const confirmPass = document.getElementById('signup-confirm').value.trim();
+            const terms = document.getElementById('signup-terms').checked;
+
+            if (!name || !email || !password || !confirmPass) {
+                showToast("All fields are required");
+                return;
+            }
+
+            if (password !== confirmPass) {
+                showToast("Passwords do not match");
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast("Password must be at least 6 characters");
+                return;
+            }
+
+            if (!terms) {
+                showToast("You must agree to the Terms of Service");
+                return;
+            }
+
+            // Save credentials locally
+            localStorage.setItem("nuvio_reg_email", email);
+            localStorage.setItem("nuvio_reg_password", password);
+            
+            profile.name = name;
+            profile.email = email;
+            saveState("nuvio_profile", profile);
+
+            showToast("Account created successfully!");
+            localStorage.setItem("nuvio_onboarding_completed", "true");
+            localStorage.setItem("nuvio_user_signed_in", "true");
+            
+            setTimeout(() => {
+                navigateTo('dashboard');
+            }, 1000);
+        }
+
+        function handleForgotPasswordLink() {
+            const email = document.getElementById('signin-email').value.trim();
+            alert(`Password reset instructions have been forwarded to: ${email || 'your email account'}`);
+        }
+
+        function handleSocialAuth(provider) {
+            showToast(`Connecting with ${provider} auth portal...`);
+            setTimeout(() => {
+                localStorage.setItem("nuvio_user_signed_in", "true");
+                navigateTo('dashboard');
+            }, 1000);
+        }
+
+        // --- 4. VIEW RENDERERS & INTERACTIONS ---
+
+        // DASHBOARD
+        function updateDashboard() {
+            // Update summary cards
+            document.getElementById('dash-weekly-stat').innerText = "5/7 days";
+            document.getElementById('dash-reminder-time').innerText = "20:00";
+            document.getElementById('dash-streak-count').innerText = "7 Days";
+
+            // Render today's habits list
+            const habitsContainer = document.getElementById('dash-habits-list');
+            habitsContainer.innerHTML = '';
+
+            if (habits.length === 0) {
+                habitsContainer.innerHTML = `<div style="text-align:center; padding: 20px; color: var(--text-secondary); font-size:14px;">No habits defined yet. Add one to start tracking!</div>`;
+                return;
+            }
+
+            habits.forEach(habit => {
+                const isCompleted = isHabitCompletedToday(habit.id);
+                const habitEl = document.createElement('div');
+                habitEl.className = `habit-item ${isCompleted ? 'completed-habit' : ''}`;
+                
+                habitEl.innerHTML = `
+                    <div class="habit-info-group" onclick="showHabitDetails('${habit.id}')">
+                        <div class="habit-emoji">${habit.emoji}</div>
+                        <div class="habit-details">
+                            <span class="habit-name">${habit.name}</span>
+                            <span class="habit-desc">${habit.description}</span>
+                            <span class="habit-target">Target: ${habit.targetCount} ${habit.unit}</span>
+                        </div>
+                    </div>
+                    <label class="checkbox-container">
+                        <input type="checkbox" ${isCompleted ? 'checked' : ''} onchange="toggleHabit('${habit.id}', this.checked)">
+                        <span class="checkmark"></span>
+                    </label>
+                `;
+                habitsContainer.appendChild(habitEl);
+            });
+
+            // Draw line chart
+            drawMoodTrendChart();
+            
+            // Notification Badge check
+            document.getElementById('notif-badge').style.display = notifications.length > 0 ? 'block' : 'none';
+        }
+
+        function isHabitCompletedToday(habitId) {
+            const completion = completions.find(c => c.habitId === habitId && c.date === todayStr);
+            return completion ? completion.isCompleted : false;
+        }
+
+        function toggleHabit(habitId, isChecked) {
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+
+            let completion = completions.find(c => c.habitId === habitId && c.date === todayStr);
+            
+            if (completion) {
+                completion.isCompleted = isChecked;
+                completion.completedCount = isChecked ? habit.targetCount : 0;
+            } else {
+                completions.push({
+                    id: habitId + "_" + todayStr,
+                    habitId: habitId,
+                    date: todayStr,
+                    completedCount: isChecked ? habit.targetCount : 0,
+                    isCompleted: isChecked
+                });
+            }
+            
+            saveState("nuvio_completions", completions);
+            updateDashboard();
+            showToast(isChecked ? `Nice job! Completed "${habit.name}"` : `Marked "${habit.name}" as pending`);
+        }
+
+        // Draw Custom Vector Mood Line Chart
+        function drawMoodTrendChart() {
+            const svg = document.getElementById('mood-trend-chart');
+            svg.innerHTML = ''; // Clear previous SVG
+
+            // Get last 7 days mood ratings
+            const recentMoods = [];
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const dateStr = formatDateString(date);
+                const mood = moodEntries.find(m => m.date === dateStr);
+                recentMoods.push({
+                    dateLabel: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+                    energy: mood ? mood.energy : 5, // default is 5 if no data
+                    entry: mood || null
+                });
+            }
+
+            const width = 350;
+            const height = 180;
+            const paddingLeft = 30;
+            const paddingRight = 15;
+            const paddingTop = 20;
+            const paddingBottom = 30;
+
+            const chartWidth = width - paddingLeft - paddingRight;
+            const chartHeight = height - paddingTop - paddingBottom;
+
+            // Draw Y-axis grid lines and labels
+            for (let val = 2; val <= 10; val += 2) {
+                const y = paddingTop + chartHeight - ((val - 1) / 9) * chartHeight;
+                // Line
+                const gridLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                gridLine.setAttribute("x1", paddingLeft);
+                gridLine.setAttribute("y1", y);
+                gridLine.setAttribute("x2", width - paddingRight);
+                gridLine.setAttribute("y2", y);
+                gridLine.setAttribute("stroke", "var(--divider)");
+                gridLine.setAttribute("stroke-dasharray", "4,4");
+                svg.appendChild(gridLine);
+
+                // Label
+                const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                label.setAttribute("x", paddingLeft - 8);
+                label.setAttribute("y", y + 4);
+                label.setAttribute("fill", "var(--text-secondary)");
+                label.setAttribute("font-size", "10");
+                label.setAttribute("text-anchor", "end");
+                label.textContent = val;
+                svg.appendChild(label);
+            }
+
+            // Calculate points coordinates
+            const points = [];
+            const stepX = chartWidth / 6;
+
+            recentMoods.forEach((m, idx) => {
+                const x = paddingLeft + idx * stepX;
+                const y = paddingTop + chartHeight - ((m.energy - 1) / 9) * chartHeight;
+                points.push({ x, y, info: m });
+            });
+
+            // Draw Filled Area below the line
+            let fillPathD = `M ${points[0].x} ${paddingTop + chartHeight} `;
+            points.forEach(p => {
+                fillPathD += `L ${p.x} ${p.y} `;
+            });
+            fillPathD += `L ${points[points.length - 1].x} ${paddingTop + chartHeight} Z`;
+
+            const area = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            area.setAttribute("d", fillPathD);
+            area.setAttribute("fill", "var(--primary)");
+            area.setAttribute("fill-opacity", "0.15");
+            svg.appendChild(area);
+
+            // Draw line
+            let pathD = `M ${points[0].x} ${points[0].y} `;
+            for (let i = 1; i < points.length; i++) {
+                pathD += `L ${points[i].x} ${points[i].y} `;
+            }
+
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", pathD);
+            path.setAttribute("fill", "none");
+            path.setAttribute("stroke", "var(--primary)");
+            path.setAttribute("stroke-width", "3");
+            path.setAttribute("stroke-linecap", "round");
+            svg.appendChild(path);
+
+            // Draw circles and X-axis labels
+            points.forEach((p, idx) => {
+                // X label
+                const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                label.setAttribute("x", p.x);
+                label.setAttribute("y", height - 8);
+                label.setAttribute("fill", "var(--text-secondary)");
+                label.setAttribute("font-size", "9");
+                label.setAttribute("text-anchor", "middle");
+                label.textContent = p.info.dateLabel;
+                svg.appendChild(label);
+
+                // Circle dot
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", p.x);
+                circle.setAttribute("cy", p.y);
+                circle.setAttribute("r", "5");
+                circle.setAttribute("fill", "var(--primary)");
+                circle.setAttribute("stroke", "var(--card-bg)");
+                circle.setAttribute("stroke-width", "2");
+                circle.style.cursor = "pointer";
+                
+                // Click to edit
+                circle.addEventListener('click', () => {
+                    openMoodChartEdit(idx, p.info);
+                });
+
+                // Hover tooltips
+                circle.addEventListener('mouseenter', (e) => {
+                    const tooltip = document.getElementById('chart-tooltip');
+                    tooltip.innerHTML = `Rating: ${p.info.energy}/10<br>${p.info.entry ? p.info.entry.emoji + ' ' + p.info.entry.mood : 'No Mood Notes'}`;
+                    tooltip.style.display = 'block';
+                    
+                    // Position tooltip relative to container
+                    const rect = svg.getBoundingClientRect();
+                    const circleX = (p.x / width) * rect.width;
+                    const circleY = (p.y / height) * rect.height;
+                    
+                    tooltip.style.left = `${circleX}px`;
+                    tooltip.style.top = `${circleY}px`;
+                });
+
+                circle.addEventListener('mouseleave', () => {
+                    document.getElementById('chart-tooltip').style.display = 'none';
+                });
+
+                svg.appendChild(circle);
+            });
+        }
+
+        // Mood trend line edit popup
+        function openMoodChartEdit(idx, info) {
+            document.getElementById('edit-mood-index').value = idx;
+            document.getElementById('mood-chart-date-lbl').innerText = `Date: ${info.dateLabel}`;
+            document.getElementById('mood-chart-energy-input').value = info.energy;
+            document.getElementById('energy-lbl-val').innerText = info.energy;
+            document.getElementById('mood-chart-note-input').value = info.entry ? info.entry.note : "";
+            
+            openModal('mood-chart-edit-modal');
+        }
+
+        function saveChartMoodLevel() {
+            const idx = parseInt(document.getElementById('edit-mood-index').value);
+            const energy = parseInt(document.getElementById('mood-chart-energy-input').value);
+            const note = document.getElementById('mood-chart-note-input').value;
+
+            // Generate date string for that point
+            const date = new Date();
+            date.setDate(date.getDate() - (6 - idx));
+            const dateStr = formatDateString(date);
+
+            let mood = moodEntries.find(m => m.date === dateStr);
+            if (mood) {
+                mood.energy = energy;
+                mood.note = note;
+            } else {
+                moodEntries.push({
+                    id: "mood_" + dateStr,
+                    emoji: "😐",
+                    mood: "Neutral",
+                    note: note,
+                    date: dateStr,
+                    energy: energy,
+                    activities: [],
+                    stress: 5
+                });
+            }
+
+            saveState("nuvio_moods", moodEntries);
+            closeModal('mood-chart-edit-modal');
+            drawMoodTrendChart();
+            showToast("Mood point updated successfully");
+        }
+
+        // HABITS VIEW RENDER
+        function renderHabitsView() {
+            const listContainer = document.getElementById('habits-list-full');
+            listContainer.innerHTML = '';
+
+            if (habits.length === 0) {
+                listContainer.innerHTML = `<div style="text-align:center; padding: 40px; color: var(--text-secondary);">No habits added yet.</div>`;
+                return;
+            }
+
+            habits.forEach(habit => {
+                const isCompleted = isHabitCompletedToday(habit.id);
+                const habitEl = document.createElement('div');
+                habitEl.className = `habit-item ${isCompleted ? 'completed-habit' : ''}`;
+                
+                habitEl.innerHTML = `
+                    <div class="habit-info-group" onclick="showHabitDetails('${habit.id}')">
+                        <div class="habit-emoji" style="border-left: 4px solid ${habit.color || 'var(--primary)'}">${habit.emoji}</div>
+                        <div class="habit-details">
+                            <span class="habit-name">${habit.name}</span>
+                            <span class="habit-desc">${habit.description}</span>
+                            <span class="habit-target">Target: ${habit.targetCount} ${habit.unit}</span>
+                        </div>
+                    </div>
+                    <label class="checkbox-container">
+                        <input type="checkbox" ${isCompleted ? 'checked' : ''} onchange="toggleHabit('${habit.id}', this.checked)">
+                        <span class="checkmark"></span>
+                    </label>
+                `;
+                listContainer.appendChild(habitEl);
+            });
+        }
+
+        // Habit details modal popup
+        let selectedDetailHabitId = null;
+        function showHabitDetails(habitId) {
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+
+            selectedDetailHabitId = habitId;
+            const isCompleted = isHabitCompletedToday(habitId);
+            let completion = completions.find(c => c.habitId === habitId && c.date === todayStr);
+            const count = completion ? completion.completedCount : 0;
+
+            document.getElementById('habit-details-title').innerText = `${habit.emoji} ${habit.name}`;
+            document.getElementById('habit-details-body').innerHTML = `
+                <strong>Description:</strong> ${habit.description || 'No description provided'}<br>
+                <strong>Goal:</strong> ${habit.targetCount} ${habit.unit} per day<br>
+                <strong>Progress Logged Today:</strong> ${count}/${habit.targetCount} ${habit.unit}<br>
+                <strong>Status:</strong> ${isCompleted ? '✅ Completed' : '⏳ In Progress'}
+            `;
+
+            const toggleBtn = document.getElementById('habit-details-toggle-btn');
+            toggleBtn.onclick = function() {
+                toggleHabit(habitId, !isCompleted);
+                closeModal('habit-details-modal');
+            };
+
+            openModal('habit-details-modal');
+        }
+
+        // Add Habit Dialog Action
+        function openAddHabitModal() {
+            document.getElementById('habit-modal-title').innerText = "Add New Habit";
+            document.getElementById('edit-habit-id').value = "";
+            document.getElementById('habit-name-input').value = "";
+            document.getElementById('habit-desc-input').value = "";
+            document.getElementById('habit-emoji-input').value = "🎯";
+            document.getElementById('habit-target-input').value = "1";
+            document.getElementById('habit-unit-input').value = "times";
+            openModal('habit-modal');
+        }
+
+        // Save Habit
+        function saveHabit() {
+            const id = document.getElementById('edit-habit-id').value;
+            const name = document.getElementById('habit-name-input').value.trim();
+            const desc = document.getElementById('habit-desc-input').value.trim();
+            const emoji = document.getElementById('habit-emoji-input').value.trim() || "🎯";
+            const target = parseInt(document.getElementById('habit-target-input').value) || 1;
+            const unit = document.getElementById('habit-unit-input').value.trim() || "times";
+
+            if (!name) {
+                alert("Please enter a habit name");
+                return;
+            }
+
+            if (id) {
+                // Edit mode
+                const habit = habits.find(h => h.id === id);
+                if (habit) {
+                    habit.name = name;
+                    habit.description = desc;
+                    habit.emoji = emoji;
+                    habit.targetCount = target;
+                    habit.unit = unit;
+                    showToast("Habit updated successfully");
+                }
+            } else {
+                // Create mode
+                const newHabit = {
+                    id: String(Date.now()),
+                    name: name,
+                    description: desc,
+                    emoji: emoji,
+                    targetCount: target,
+                    unit: unit,
+                    color: getRandomColor(),
+                    isActive: true
+                };
+                habits.push(newHabit);
+                showToast("Habit added to your list!");
+            }
+
+            saveState("nuvio_habits", habits);
+            closeModal('habit-modal');
+            renderHabitsView();
+            updateDashboard();
+        }
+
+        function getRandomColor() {
+            const colors = ['#2196F3', '#9C27B0', '#FF9800', '#4CAF50', '#EC4899', '#8B5CF6'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Edit Habits Selector Modal
+        function openEditHabitsListModal() {
+            const select = document.getElementById('edit-habit-select');
+            select.innerHTML = '';
+            
+            if (habits.length === 0) {
+                alert("No habits to edit!");
+                return;
+            }
+
+            habits.forEach(h => {
+                const opt = document.createElement('option');
+                opt.value = h.id;
+                opt.innerText = `${h.emoji} ${h.name}`;
+                select.appendChild(opt);
+            });
+
+            openModal('edit-select-modal');
+        }
+
+        function proceedToEditHabit() {
+            const habitId = document.getElementById('edit-habit-select').value;
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+
+            closeModal('edit-select-modal');
+
+            // Populate form
+            document.getElementById('habit-modal-title').innerText = "Edit Habit";
+            document.getElementById('edit-habit-id').value = habit.id;
+            document.getElementById('habit-name-input').value = habit.name;
+            document.getElementById('habit-desc-input').value = habit.description;
+            document.getElementById('habit-emoji-input').value = habit.emoji;
+            document.getElementById('habit-target-input').value = habit.targetCount;
+            document.getElementById('habit-unit-input').value = habit.unit;
+
+            openModal('habit-modal');
+        }
+
+        // Delete Habit Modal
+        function openDeleteHabitModal() {
+            const select = document.getElementById('delete-habit-select');
+            select.innerHTML = '';
+            
+            if (habits.length === 0) {
+                alert("No habits to delete!");
+                return;
+            }
+
+            habits.forEach(h => {
+                const opt = document.createElement('option');
+                opt.value = h.id;
+                opt.innerText = `${h.emoji} ${h.name}`;
+                select.appendChild(opt);
+            });
+
+            openModal('delete-habit-modal');
+        }
+
+        function confirmDeleteHabit() {
+            const habitId = document.getElementById('delete-habit-select').value;
+            const idx = habits.findIndex(h => h.id === habitId);
+            
+            if (idx !== -1) {
+                const deletedName = habits[idx].name;
+                habits.splice(idx, 1);
+                
+                // Remove its completions
+                completions = completions.filter(c => c.habitId !== habitId);
+                
+                saveState("nuvio_habits", habits);
+                saveState("nuvio_completions", completions);
+                
+                showToast(`Deleted habit "${deletedName}"`);
+            }
+            closeModal('delete-habit-modal');
+            renderHabitsView();
+            updateDashboard();
+        }
+
+        // MOOD JOURNAL
+        function renderMoodView() {
+            // Setup selections listeners
+            const moodBtns = document.querySelectorAll('#mood-journal-selector button');
+            moodBtns.forEach(btn => {
+                btn.onclick = function() {
+                    moodBtns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                };
+            });
+
+            const actBtns = document.querySelectorAll('#mood-journal-activities button');
+            actBtns.forEach(btn => {
+                btn.onclick = function() {
+                    btn.classList.toggle('selected');
+                };
+            });
+
+            // Render mood history
+            const historyList = document.getElementById('mood-history-list');
+            historyList.innerHTML = '';
+
+            // Sort newest first
+            const sortedMoods = [...moodEntries].sort((a,b) => b.date.localeCompare(a.date));
+
+            if (sortedMoods.length === 0) {
+                historyList.innerHTML = `<div style="text-align:center; padding: 20px; color: var(--text-secondary);">No history logged yet.</div>`;
+                return;
+            }
+
+            sortedMoods.forEach(mood => {
+                const item = document.createElement('div');
+                item.className = 'habit-item';
+                item.style.alignItems = 'flex-start';
+                
+                const actsText = mood.activities && mood.activities.length > 0 ? 
+                    `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">` + 
+                    mood.activities.map(a => `<span style="font-size:11px; padding:3px 8px; border-radius:12px; background-color:var(--background); color:var(--text-secondary);">${a}</span>`).join('') + 
+                    `</div>` : '';
+
+                item.innerHTML = `
+                    <div class="habit-info-group">
+                        <div class="habit-emoji">${mood.emoji}</div>
+                        <div class="habit-details" style="width: 100%;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span class="habit-name">${mood.mood} (Rating: ${mood.energy}/10)</span>
+                                <span style="font-size:11px; color: var(--text-tertiary);">${mood.date}</span>
+                            </div>
+                            <span class="habit-desc">${mood.note || 'No notes added'}</span>
+                            ${actsText}
+                        </div>
+                    </div>
+                `;
+                historyList.appendChild(item);
+            });
+        }
+
+        function saveMoodJournalEntry() {
+            const selectedMoodBtn = document.querySelector('#mood-journal-selector button.selected');
+            const mood = selectedMoodBtn.getAttribute('data-mood');
+            const emoji = selectedMoodBtn.getAttribute('data-emoji');
+            
+            // Get selected activities
+            const activities = [];
+            document.querySelectorAll('#mood-journal-activities button.selected').forEach(btn => {
+                activities.push(btn.getAttribute('data-activity'));
+            });
+
+            const note = document.getElementById('mood-note').value.trim();
+
+            let energy = 5;
+            if (mood === 'Angry') energy = 3;
+            else if (mood === 'Sad') energy = 2;
+            else if (mood === 'Neutral') energy = 5;
+            else if (mood === 'Happy') energy = 8;
+            else if (mood === 'Excited') energy = 10;
+
+            const newMood = {
+                id: "mood_" + Date.now(),
+                emoji: emoji,
+                mood: mood,
+                note: note,
+                date: todayStr,
+                energy: energy,
+                activities: activities,
+                stress: mood === 'Angry' ? 8 : (mood === 'Sad' ? 6 : 3)
+            };
+
+            // Remove existing entry for today if exists to overwrite
+            moodEntries = moodEntries.filter(m => m.date !== todayStr);
+            moodEntries.push(newMood);
+
+            saveState("nuvio_moods", moodEntries);
+            
+            // Reset form
+            document.getElementById('mood-note').value = '';
+            document.querySelectorAll('#mood-journal-activities button').forEach(b => b.classList.remove('selected'));
+            
+            renderMoodView();
+            showToast("Mood entry saved successfully");
+        }
+
+        // HYDRATION TRACKER
+        function renderHydrationView() {
+            const todayEntries = hydrationEntries.filter(h => h.date === todayStr);
+            const totalAmount = todayEntries.reduce((sum, h) => sum + h.amount, 0);
+            
+            const targetMl = hydrationGoal * hydrationGlassSize;
+            const percent = Math.min(100, Math.round((totalAmount / targetMl) * 100));
+
+            // Update circular progress visual
+            const circle = document.getElementById('water-circular-progress');
+            circle.style.setProperty('--percent', `${percent}%`);
+            
+            // Highlight color when completed
+            if (percent >= 100) {
+                circle.style.background = `radial-gradient(closest-side, var(--card-bg) 79%, transparent 80% 100%), conic-gradient(var(--green) var(--percent, 0%), var(--divider) 0)`;
+            } else {
+                circle.style.background = `radial-gradient(closest-side, var(--card-bg) 79%, transparent 80% 100%), conic-gradient(var(--blue) var(--percent, 0%), var(--divider) 0)`;
+            }
+
+            const consumedGlasses = Math.floor(totalAmount / hydrationGlassSize);
+            document.getElementById('water-progress-text').innerText = `${consumedGlasses}/${hydrationGoal}`;
+            document.getElementById('water-ml-text').innerText = `${totalAmount}ml / ${targetMl}ml`;
+
+            // Reminder interval label
+            document.getElementById('reminder-interval-desc').innerText = `Notify every ${hydrationInterval} hours`;
+            document.getElementById('toggle-hydration-reminders').checked = hydrationRemindersEnabled;
+
+            // Render history entries list
+            const historyList = document.getElementById('hydration-history-list');
+            historyList.innerHTML = '';
+
+            if (todayEntries.length === 0) {
+                historyList.innerHTML = `<div style="text-align:center; padding: 20px; color: var(--text-secondary); font-size:14px;">No water logged today yet.</div>`;
+                return;
+            }
+
+            todayEntries.forEach(entry => {
+                const item = document.createElement('div');
+                item.className = 'habit-item';
+                item.style.padding = '12px 16px';
+                
+                item.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <span style="font-size:20px;">💧</span>
+                            <span style="font-weight:600; font-size:14px;">+ ${entry.amount}ml Glass</span>
+                        </div>
+                        <span style="font-size:12px; color:var(--text-secondary);">${entry.time}</span>
+                    </div>
+                `;
+                historyList.appendChild(item);
+            });
+        }
+
+        function addWater(amount) {
+            const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+            hydrationEntries.unshift({
+                id: "hydro_" + Date.now(),
+                amount: amount,
+                date: todayStr,
+                time: time
+            });
+
+            saveState("nuvio_hydration", hydrationEntries);
+            renderHydrationView();
+            showToast(`Logged +${amount}ml water!`);
+        }
+
+        function toggleHydrationReminders(checked) {
+            hydrationRemindersEnabled = checked;
+            localStorage.setItem("nuvio_hydro_reminders", checked);
+            showToast(checked ? "Hydration reminders active" : "Hydration reminders muted");
+        }
+
+        function openHydrationSettings() {
+            document.getElementById('hydro-goal-input').value = hydrationGoal;
+            document.getElementById('hydro-size-input').value = hydrationGlassSize;
+            document.getElementById('hydro-interval-input').value = hydrationInterval;
+            openModal('hydration-settings-modal');
+        }
+
+        function saveHydrationSettings() {
+            hydrationGoal = parseInt(document.getElementById('hydro-goal-input').value) || 8;
+            hydrationGlassSize = parseInt(document.getElementById('hydro-size-input').value) || 250;
+            hydrationInterval = parseInt(document.getElementById('hydro-interval-input').value) || 2;
+
+            localStorage.setItem("nuvio_hydro_goal", hydrationGoal);
+            localStorage.setItem("nuvio_hydro_glass", hydrationGlassSize);
+            localStorage.setItem("nuvio_hydro_interval", hydrationInterval);
+
+            closeModal('hydration-settings-modal');
+            renderHydrationView();
+            showToast("Hydration settings updated!");
+        }
+
+        function sendTestReminder() {
+            showToast("🧪 Test Hydration Reminder: Time to log a glass of water!");
+            
+            // Add reminder notification to list
+            notifications.unshift({
+                id: "notif_" + Date.now(),
+                title: "🧪 Test Hydration Reminder",
+                desc: "This is a test notification to verify hydration reminders are working!",
+                time: "Just now",
+                type: "water"
+            });
+            saveState("nuvio_notifications", notifications);
+        }
+
+        // STATS VIEW
+        function renderStatsView() {
+            // Mood distribution calc
+            const happyDays = moodEntries.filter(m => ['Happy', 'Excited'].includes(m.mood)).length;
+            const totalDays = moodEntries.length;
+            const moodPercentage = totalDays > 0 ? Math.round((happyDays * 100) / totalDays) : 0;
+
+            document.getElementById('stats-mood-title').innerText = `${happyDays}/${totalDays} Days Positive`;
+            document.getElementById('stats-mood-desc').innerText = `${moodPercentage}% positive mood average`;
+
+            const moodCounts = moodEntries.reduce((acc, m) => {
+                acc[m.mood] = (acc[m.mood] || 0) + 1;
+                return acc;
+            }, {});
+
+            let distHtml = '';
+            for (const mood in moodCounts) {
+                let emoji = "😐";
+                if (mood === 'Angry') emoji = "😠";
+                else if (mood === 'Sad') emoji = "😢";
+                else if (mood === 'Happy') emoji = "😊";
+                else if (mood === 'Excited') emoji = "🤩";
+
+                distHtml += `<div style="display:flex; justify-content:space-between; margin-bottom: 6px;">
+                    <span>${emoji} ${mood}</span>
+                    <span style="font-weight:600;">${moodCounts[mood]} days</span>
+                </div>`;
+            }
+            document.getElementById('stats-mood-distribution').innerHTML = distHtml || 'No data recorded';
+
+            // Habits statistics
+            const todayCompletions = completions.filter(c => c.date === todayStr && c.isCompleted).length;
+            const totalHabitsCount = habits.length;
+            document.getElementById('stats-habit-title').innerText = `${todayCompletions}/${totalHabitsCount} Completed Today`;
+
+            // Weekly completions count
+            let totalWeeklyCompletions = 0;
+            let totalWeeklyPossible = 0;
+
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const dStr = formatDateString(date);
+
+                const comps = completions.filter(c => c.date === dStr && c.isCompleted).length;
+                totalWeeklyCompletions += comps;
+                totalWeeklyPossible += totalHabitsCount;
+            }
+
+            const weeklyPercent = totalWeeklyPossible > 0 ? Math.round((totalWeeklyCompletions * 100) / totalWeeklyPossible) : 0;
+            document.getElementById('stats-weekly-progress-lbl').innerText = `Weekly Progress: ${totalWeeklyCompletions}/${totalWeeklyPossible} habits completed`;
+            document.getElementById('stats-weekly-progress-bar').style.width = `${weeklyPercent}%`;
+        }
+
+        function exportStatsData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({
+                habits, completions, moodEntries, hydrationEntries
+            }, null, 2));
+            const dlAnchorElem = document.createElement('a');
+            dlAnchorElem.setAttribute("href", dataStr);
+            dlAnchorElem.setAttribute("download", "nuvio_wellness_export.json");
+            dlAnchorElem.click();
+            showToast("Wellness report downloaded!");
+        }
+
+        function shareStatsData() {
+            showToast("Wellness summary copied to clipboard!");
+        }
+
+        // CALENDAR VIEW
+        let calendarDate = new Date();
+        let calendarMode = "habit"; // "habit" or "mood"
+
+        function renderCalendarView() {
+            const monthYearTitle = document.getElementById('calendar-month-year-title');
+            monthYearTitle.innerText = calendarDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+            const grid = document.getElementById('calendar-day-grid');
+            grid.innerHTML = '';
+
+            // Add day label headers
+            const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+            daysOfWeek.forEach(day => {
+                const cell = document.createElement('div');
+                cell.className = 'calendar-header-cell';
+                cell.innerText = day;
+                grid.appendChild(cell);
+            });
+
+            // Get first day of the month
+            const year = calendarDate.getFullYear();
+            const month = calendarDate.getMonth();
+            const firstDay = new Date(year, month, 1);
+            const startDayIdx = firstDay.getDay();
+
+            // Empty cells before start of month
+            for (let i = 0; i < startDayIdx; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-day-cell empty';
+                grid.appendChild(emptyCell);
+            }
+
+            // Days in month
+            const numDays = new Date(year, month + 1, 0).getDate();
+
+            for (let d = 1; d <= numDays; d++) {
+                const cellDate = new Date(year, month, d);
+                const dStr = formatDateString(cellDate);
+                const isToday = dStr === todayStr;
+
+                const cell = document.createElement('div');
+                cell.className = `calendar-day-cell ${isToday ? 'today' : ''}`;
+                cell.innerHTML = `<span>${d}</span>`;
+
+                // Calculate completions/mood colors
+                const indicator = document.createElement('div');
+                indicator.className = 'calendar-day-indicator';
+
+                if (calendarMode === "habit") {
+                    const comps = completions.filter(c => c.date === dStr && c.isCompleted).length;
+                    const total = habits.length;
+                    const rate = total > 0 ? comps / total : 0;
+
+                    if (rate >= 0.8) indicator.style.backgroundColor = 'var(--green)';
+                    else if (rate >= 0.5) indicator.style.backgroundColor = 'var(--orange)';
+                    else if (rate > 0) indicator.style.backgroundColor = 'var(--yellow)';
+                    else indicator.style.backgroundColor = '#CBD5E1';
+                } else {
+                    // Mood View Mode
+                    const mood = moodEntries.find(m => m.date === dStr);
+                    if (mood) {
+                        if (mood.mood === 'Angry') indicator.style.backgroundColor = 'var(--red)';
+                        else if (mood.mood === 'Sad') indicator.style.backgroundColor = 'var(--blue)';
+                        else if (mood.mood === 'Neutral') indicator.style.backgroundColor = 'var(--yellow)';
+                        else indicator.style.backgroundColor = 'var(--green)';
+                    } else {
+                        indicator.style.backgroundColor = '#CBD5E1';
+                    }
+                }
+
+                cell.appendChild(indicator);
+                cell.onclick = () => showDayDetails(dStr);
+                grid.appendChild(cell);
+            }
+        }
+
+        function adjustCalendarMonth(diff) {
+            calendarDate.setMonth(calendarDate.getMonth() + diff);
+            renderCalendarView();
+        }
+
+        function resetCalendarToToday() {
+            calendarDate = new Date();
+            renderCalendarView();
+        }
+
+        function toggleCalendarViewMode() {
+            calendarMode = calendarMode === "habit" ? "mood" : "habit";
+            document.getElementById('calendar-view-mode-btn').innerText = `Switch View: ${calendarMode === 'habit' ? 'Mood' : 'Habits'}`;
+            renderCalendarView();
+        }
+
+        function showDayDetails(dateStr) {
+            document.getElementById('day-details-date-lbl').innerText = dateStr;
+            
+            // Set mood
+            const mood = moodEntries.find(m => m.date === dateStr);
+            if (mood) {
+                document.getElementById('day-details-mood-title').innerText = `Mood: ${mood.emoji} ${mood.mood}`;
+                document.getElementById('day-details-mood-note').innerText = `Note: ${mood.note || 'No notes logged'}`;
+            } else {
+                document.getElementById('day-details-mood-title').innerText = "Mood: No log recorded";
+                document.getElementById('day-details-mood-note').innerText = "No wellness notes entered";
+            }
+
+            // Habits details list
+            const container = document.getElementById('day-details-habits-list');
+            container.innerHTML = '';
+
+            habits.forEach(h => {
+                const comp = completions.find(c => c.habitId === h.id && c.date === dateStr);
+                const isComp = comp ? comp.isCompleted : false;
+
+                const row = document.createElement('div');
+                row.className = 'habit-item';
+                row.style.padding = '8px 12px';
+                row.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                        <span>${h.emoji} ${h.name}</span>
+                        <span>${isComp ? '✅ Completed' : '⏳ Pending'}</span>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            openModal('day-details-modal');
+        }
+
+        // PROFILE VIEW
+        function renderProfileView() {
+            document.getElementById('profile-display-name').innerText = profile.name;
+            document.getElementById('profile-display-email').innerText = profile.email;
+            
+            // Update Avatar letters
+            const letters = profile.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+            document.getElementById('profile-avatar-letters').innerText = letters || "👤";
+
+            document.getElementById('profile-notif-toggle').checked = profile.notificationsEnabled;
+            document.getElementById('profile-darkmode-toggle').checked = profile.darkMode;
+        }
+
+        function toggleProfileNotifications(checked) {
+            profile.notificationsEnabled = checked;
+            saveState("nuvio_profile", profile);
+            showToast(checked ? "Push notifications enabled" : "Push notifications silenced");
+        }
+
+        function toggleDarkMode(checked) {
+            profile.darkMode = checked;
+            saveState("nuvio_profile", profile);
+            
+            if (checked) {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+            showToast(checked ? "Dark mode active" : "Light mode active");
+        }
+
+        function openEditProfileModal() {
+            document.getElementById('profile-name-input').value = profile.name;
+            document.getElementById('profile-email-input').value = profile.email;
+            document.getElementById('profile-age-input').value = profile.age || 25;
+            document.getElementById('profile-bio-input').value = profile.bio || '';
+            openModal('profile-edit-modal');
+        }
+
+        function saveProfileData() {
+            profile.name = document.getElementById('profile-name-input').value.trim() || "John Doe";
+            profile.email = document.getElementById('profile-email-input').value.trim() || "john.doe@example.com";
+            profile.age = parseInt(document.getElementById('profile-age-input').value) || 25;
+            profile.bio = document.getElementById('profile-bio-input').value.trim();
+
+            saveState("nuvio_profile", profile);
+            closeModal('profile-edit-modal');
+            renderProfileView();
+            showToast("Profile settings updated!");
+        }
+
+        function showAboutDialog() {
+            alert(`Nuvio Wellness App\nVersion 1.0.0\n\nYour companion for habit, mood, and hydration routines.\nBuilt with vanilla HTML, CSS, and JS.`);
+        }
+
+        function showHelpDialog() {
+            alert("Need support? Contact support@nuvioapp.com or check our interactive FAQ guides inside Settings.");
+        }
+
+        function showLogoutConfirmation() {
+            if (confirm("Are you sure you want to end your wellness session?")) {
+                localStorage.setItem("nuvio_user_signed_in", "false");
+                showToast("Logged out successfully");
+                navigateToAuth('signin');
+            }
+        }
+
+        // NOTIFICATIONS PANEL RENDER
+        function renderNotificationsView() {
+            const list = document.getElementById('notifications-panel-list');
+            list.innerHTML = '';
+
+            if (notifications.length === 0) {
+                list.innerHTML = `<div style="text-align:center; padding: 40px; color: var(--text-secondary);">Your inbox is empty.</div>`;
+                return;
+            }
+
+            notifications.forEach(notif => {
+                const item = document.createElement('div');
+                item.className = 'notification-item';
+                
+                let emoji = "🔔";
+                if (notif.type === 'water') emoji = "💧";
+                else if (notif.type === 'achievement') emoji = "🏆";
+                else if (notif.type === 'stats') emoji = "📊";
+
+                item.innerHTML = `
+                    <div class="notification-icon">${emoji}</div>
+                    <div class="notification-body">
+                        <span class="notification-title">${notif.title}</span>
+                        <span class="notification-desc">${notif.desc}</span>
+                        <span class="notification-time">${notif.time}</span>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // --- 5. MODALS MANAGEMENT HANDLERS ---
+        
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // Close modal when clicking background overlay
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+        });
+
+        // Initialize App
+        window.onload = function() {
+            initHeaderDate();
+            
+            // Check dark mode state
+            if (profile.darkMode) {
+                document.body.classList.add('dark-mode');
+            }
+
+            // Routing logic for initial screen
+            const onboardingCompleted = localStorage.getItem("nuvio_onboarding_completed") === "true";
+            const userSignedIn = localStorage.getItem("nuvio_user_signed_in") === "true";
+
+            if (!onboardingCompleted) {
+                navigateToAuth('onboarding1');
+            } else if (!userSignedIn) {
+                navigateToAuth('signin');
+            } else {
+                navigateTo('dashboard');
+            }
+        };
+
+    </script>
+</body>
+</html>
